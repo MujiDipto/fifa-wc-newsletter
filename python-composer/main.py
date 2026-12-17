@@ -28,6 +28,9 @@ log = logging.getLogger(__name__)
 
 DB_PATH = ROOT / "worldcup.db"
 
+# Sign-ups are closed between tournaments. Set SIGNUPS_ENABLED=true in .env to reopen.
+SIGNUPS_ENABLED = os.getenv("SIGNUPS_ENABLED", "false").strip().lower() in ("1", "true", "yes")
+
 _EMAIL_RE = re.compile(r'^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$')
 _EMAIL_MAX = 254
 
@@ -94,6 +97,12 @@ class SubscribeRequest(BaseModel):
 
 @app.post("/subscribe")
 async def subscribe(req: SubscribeRequest):
+    if not SIGNUPS_ENABLED:
+        log.info("Rejected signup while closed: %s", req.email)
+        raise HTTPException(
+            status_code=403,
+            detail="Sign-ups are closed for now. They'll reopen when the next World Cup kicks off.",
+        )
     try:
         with get_db() as conn:
             conn.execute("""

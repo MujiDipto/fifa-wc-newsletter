@@ -138,6 +138,30 @@
       text-align: center;
     }
 
+    .closed-notice {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .closed-notice strong {
+      display: block;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .closed-notice p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    input:disabled { opacity: 0.4; cursor: not-allowed; }
+
     .divider {
       border: none;
       border-top: 1px solid #1e1e1e;
@@ -160,14 +184,19 @@
 
   <div class="form-card">
     <div id="form-section">
+      <div class="closed-notice" role="status">
+        <strong>Sign-ups are closed for now</strong>
+        <p>That's full-time on World Cup 2026 — thanks to everyone who followed along! Sign-ups will reopen when the next World Cup kicks off.</p>
+      </div>
+
       <div class="field">
         <label for="email">Email address</label>
-        <input type="email" id="email" placeholder="you@example.com" required>
+        <input type="email" id="email" placeholder="you@example.com" required disabled>
       </div>
 
       <div class="field">
         <label for="team">Favourite team</label>
-        <select id="team">
+        <select id="team" disabled>
           <option value="">Loading teams…</option>
         </select>
       </div>
@@ -176,11 +205,11 @@
 
       <div class="field">
         <label for="timezone">Your timezone</label>
-        <select id="timezone"></select>
+        <select id="timezone" disabled></select>
         <div class="hint">Match times will be shown in your local time.</div>
       </div>
 
-      <button id="submit-btn" onclick="handleSubmit()">Subscribe</button>
+      <button id="submit-btn" disabled>Sign-ups closed</button>
       <div class="error-msg" id="error-msg"></div>
     </div>
 
@@ -191,7 +220,7 @@
     </div>
   </div>
 
-  <div class="footer">Free · No spam · Unsubscribe anytime</div>
+  <div class="footer">See you at the next World Cup ⚽</div>
 </div>
 
 <script>
@@ -312,7 +341,7 @@
     errorMsg.style.display = 'block';
   }
 
-  loadTeams();
+  // Sign-ups are closed until the next World Cup; the form is shown disabled.
 </script>
 </body>
 </html>
